@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — LearnHub</title>
+  <meta name="description" content="Login to your LearnHub account to continue learning." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">Learn<span>Hub</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="btn-login active">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-section">
+    <form class="form-card" id="loginForm" novalidate>
+      <h2>Welcome back 👋</h2>
+      <p class="sub">Login to continue your learning journey.</p>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+        <span class="err" id="errEmail"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" />
+        <span class="err" id="errPass"></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Login</button>
+      <p class="form-foot">Don't have an account? <a href="#">Sign up</a></p>
+      <p class="form-foot" id="loginMsg" style="color:#00b894;font-weight:600;min-height:1.2rem;"></p>
+      <p class="form-foot" style="margin-top:1rem;font-size:.8rem;">
+        Demo: any valid email + password (6+ chars) works.
+      </p>
+    </form>
+  </section>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // LOGIN VALIDATION (DOM + addEventListener + form validation)
+    const form = document.getElementById('loginForm');
+    const emailEl = document.getElementById('email');
+    const passEl = document.getElementById('password');
+    const errEmail = document.getElementById('errEmail');
+    const errPass = document.getElementById('errPass');
+    const msg = document.getElementById('loginMsg');
+
+    // Real-time validation
+    emailEl.addEventListener('input', () => { errEmail.textContent = ''; });
+    passEl.addEventListener('input', () => { errPass.textContent = ''; });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errEmail.textContent = errPass.textContent = msg.textContent = '';
+      const email = emailEl.value.trim();
+      const pass = passEl.value;
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      let ok = true;
+      if (!re.test(email)) { errEmail.textContent = 'Please enter a valid email address.'; ok = false; }
+      if (pass.length < 6) { errPass.textContent = 'Password must be at least 6 characters.'; ok = false; }
+      if (!ok) return;
+
+      // Store session and redirect to home
+      localStorage.setItem('learnhub_user', email);
+      msg.textContent = '✅ Login successful! Redirecting...';
+      setTimeout(() => { window.location.href = '../index.html'; }, 900);
+    });
+  </script>
+</body>
+</html>

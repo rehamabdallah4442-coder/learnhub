@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — LearnHub</title>
+  <meta name="description" content="Get in touch with the LearnHub team. We'd love to hear from you." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">Learn<span>Hub</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="login.html" class="btn-login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-section">
+    <div class="container">
+      <h1 class="section-title">Get in <span class="grad">Touch</span></h1>
+      <p class="section-sub">Have a question? We're here to help.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Contact Info</h2>
+          <p>Reach out anytime — our team typically responds within 24 hours.</p>
+          <div class="info-item"><span>📍</span><div>123 Learning Street<br/>Cairo, Egypt</div></div>
+          <div class="info-item"><span>📧</span><div>hello@learnhub.com</div></div>
+          <div class="info-item"><span>📞</span><div>+20 100 123 4567</div></div>
+        </div>
+
+        <form class="form-card" id="contactForm" novalidate>
+          <h2>Send a message</h2>
+          <p class="sub">We'll get back to you soon.</p>
+          <div class="form-group">
+            <label for="cname">Full Name</label>
+            <input type="text" id="cname" />
+            <span class="err" id="errName"></span>
+          </div>
+          <div class="form-group">
+            <label for="cemail">Email</label>
+            <input type="email" id="cemail" />
+            <span class="err" id="errEmail"></span>
+          </div>
+          <div class="form-group">
+            <label for="cmsg">Message</label>
+            <textarea id="cmsg" rows="4"></textarea>
+            <span class="err" id="errMsg"></span>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-foot" id="contactSuccess" style="color:#00b894;font-weight:600;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><h3 class="logo">Learn<span>Hub</span></h3><p>Empowering learners worldwide since 2024.</p></div>
+      <div><h4>Explore</h4><a href="courses.html">Courses</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      <div><h4>Follow</h4><a href="#">Twitter</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+    </div>
+    <p class="copyright">© <span id="year"></span> LearnHub. Built with ❤️ using HTML, CSS & JavaScript.</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const msg = document.getElementById('cmsg').value.trim();
+      const errName = document.getElementById('errName');
+      const errEmail = document.getElementById('errEmail');
+      const errMsg = document.getElementById('errMsg');
+      const ok = document.getElementById('contactSuccess');
+      errName.textContent = errEmail.textContent = errMsg.textContent = ok.textContent = '';
+      let valid = true;
+      if (name.length < 2) { errName.textContent = 'Please enter your name.'; valid = false; }
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!re.test(email)) { errEmail.textContent = 'Enter a valid email.'; valid = false; }
+      if (msg.length < 10) { errMsg.textContent = 'Message must be at least 10 characters.'; valid = false; }
+      if (!valid) return;
+      ok.textContent = '✅ Message sent! We\'ll reply soon.';
+      form.reset();
+    });
+  </script>
+</body>
+</html>

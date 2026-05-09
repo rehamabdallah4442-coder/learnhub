@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses — LearnHub</title>
+  <meta name="description" content="Browse our full catalog of online courses in web development, design, data and business." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">Learn<span>Hub</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <a href="courses.html" class="active">Courses</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="btn-login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="courses-hero container">
+    <h1 class="section-title">Explore Our <span class="grad">Courses</span></h1>
+    <p class="section-sub">Pick a category and start learning today.</p>
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-cat="All">All</button>
+      <button class="filter-btn" data-cat="Web">Web</button>
+      <button class="filter-btn" data-cat="Design">Design</button>
+      <button class="filter-btn" data-cat="Data">Data</button>
+      <button class="filter-btn" data-cat="Business">Business</button>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:4rem;">
+    <div class="course-grid" id="coursesGrid"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><h3 class="logo">Learn<span>Hub</span></h3><p>Empowering learners worldwide since 2024.</p></div>
+      <div><h4>Explore</h4><a href="courses.html">Courses</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      <div><h4>Follow</h4><a href="#">Twitter</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+    </div>
+    <p class="copyright">© <span id="year"></span> LearnHub. Built with ❤️ using HTML, CSS & JavaScript.</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/courses-data.js"></script>
+  <script>
+    // Render & filter courses (DOM + addEventListener)
+    const grid = document.getElementById('coursesGrid');
+    const render = (cat) => {
+      const list = cat === 'All' ? COURSES : COURSES.filter(c => c.cat === cat);
+      grid.innerHTML = list.map(c => `
+        <article class="course-card">
+          <div class="course-thumb">${c.icon}</div>
+          <div class="course-body">
+            <span class="course-tag">${c.cat}</span>
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+            <div class="course-meta">
+              <span class="price">${c.price}</span>
+              <span class="rate">★ ${c.rating}</span>
+            </div>
+          </div>
+        </article>`).join('');
+    };
+    render('All');
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.cat);
+      });
+    });
+  </script>
+</body>
+</html>

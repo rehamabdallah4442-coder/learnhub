@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnHub — Learn Anything, Anytime</title>
+  <meta name="description" content="LearnHub is an online e-learning platform offering modern courses in web development, design, data science and more." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Learn<span>Hub</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="pages/courses.html">Courses</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/contact.html">Contact</a>
+        <a href="pages/login.html" class="btn-login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Learn anything,<br/><span class="grad">anytime, anywhere.</span></h1>
+        <p>Join 50,000+ learners building real skills with expert-led online courses in coding, design, business and more.</p>
+        <div class="hero-cta">
+          <a href="pages/courses.html" class="btn btn-primary">Browse Courses</a>
+          <a href="pages/login.html" class="btn btn-ghost">Start Free</a>
+        </div>
+        <div class="hero-clock">
+          <span>🕒</span>
+          <strong id="liveClock">--:--:--</strong>
+          <small id="liveDate"></small>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="floating-card card1">📘 HTML & CSS</div>
+        <div class="floating-card card2">🎨 UI Design</div>
+        <div class="floating-card card3">⚡ JavaScript</div>
+        <div class="hero-blob"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats container">
+    <div class="stat"><h2 data-count="50000">0</h2><p>Active Students</p></div>
+    <div class="stat"><h2 data-count="320">0</h2><p>Expert Courses</p></div>
+    <div class="stat"><h2 data-count="45">0</h2><p>Instructors</p></div>
+    <div class="stat"><h2 data-count="98">0</h2><p>Satisfaction %</p></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features container">
+    <h2 class="section-title">Why <span class="grad">LearnHub?</span></h2>
+    <p class="section-sub">Everything you need to grow, in one beautifully simple platform.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="ico">🚀</div>
+        <h3>Learn Faster</h3>
+        <p>Bite-sized lessons designed by industry experts to keep you focused and progressing.</p>
+      </div>
+      <div class="feature-card">
+        <div class="ico">🎓</div>
+        <h3>Real Certificates</h3>
+        <p>Earn shareable certificates recognized by top employers worldwide.</p>
+      </div>
+      <div class="feature-card">
+        <div class="ico">💬</div>
+        <h3>Community Support</h3>
+        <p>Connect with learners and mentors in active discussion forums 24/7.</p>
+      </div>
+      <div class="feature-card">
+        <div class="ico">📱</div>
+        <h3>Anywhere Access</h3>
+        <p>Fully responsive — learn on your phone, tablet, or laptop seamlessly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR COURSES -->
+  <section class="popular container">
+    <h2 class="section-title">Popular <span class="grad">Courses</span></h2>
+    <div class="course-grid" id="popularCourses"></div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="pages/courses.html" class="btn btn-primary">View All Courses</a>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="container news-inner">
+      <h2>Get weekly learning tips 📬</h2>
+      <p>Join our newsletter — no spam, ever.</p>
+      <form id="newsForm" class="news-form">
+        <input type="email" id="newsEmail" placeholder="your@email.com" required />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p id="newsMsg" class="form-msg"></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h3 class="logo">Learn<span>Hub</span></h3>
+        <p>Empowering learners worldwide since 2024.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="pages/courses.html">Courses</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/contact.html">Contact</a>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a href="#">Twitter</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <p class="copyright">© <span id="year"></span> LearnHub. Built with ❤️ using HTML, CSS & JavaScript.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/courses-data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
